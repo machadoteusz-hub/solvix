@@ -1,28 +1,23 @@
+import CodeWindow from './components/CodeWindow';
 import Contact from './components/Contact';
 import Estimator from './components/Estimator';
 import Faq from './components/Faq';
+import Header from './components/Header';
 import Mission from './components/Mission';
 import Process from './components/Process';
 import Services from './components/Services';
 import Technologies from './components/Technologies';
 import { DEFAULT_WHATSAPP_MESSAGE, WHATSAPP_DISPLAY, whatsappLink } from './data/site';
+import { useReveal } from './hooks/useReveal';
+import { useTheme } from './hooks/useTheme';
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
+  useReveal();
+
   return (
     <div className="page">
-      <header className="site-header">
-        <a className="logo" href="#inicio" aria-label="Solvix — início">
-          SOLVIX
-        </a>
-        <a
-          className="btn btn-primary btn-small"
-          href={whatsappLink(DEFAULT_WHATSAPP_MESSAGE)}
-          target="_blank"
-          rel="noreferrer"
-        >
-          Falar no WhatsApp
-        </a>
-      </header>
+      <Header theme={theme} onToggleTheme={toggleTheme} />
 
       <main>
         <section className="hero" id="inicio">
@@ -51,27 +46,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="code-window" aria-hidden="true">
-            <div className="code-window-bar">
-              <span className="dot dot-red" />
-              <span className="dot dot-yellow" />
-              <span className="dot dot-green" />
-              <span className="code-window-title">solvix.ts</span>
-            </div>
-            <pre className="code-body">
-              <code>
-                <span className="tok-keyword">const</span> problema ={' '}
-                <span className="tok-string">'processo manual e lento'</span>;{'\n'}
-                <span className="tok-keyword">const</span> solucao = solvix.
-                <span className="tok-fn">desenvolver</span>({'{'}){'\n'}
-                {'  '}sobMedida: <span className="tok-keyword">true</span>,{'\n'}
-                {'  '}foco: <span className="tok-string">'resultado'</span>,{'\n'}
-                {'}'});{'\n\n'}
-                solucao.<span className="tok-fn">entregar</span>();{' '}
-                <span className="tok-comment">{'// problema resolvido'}</span>
-              </code>
-            </pre>
-          </div>
+          <CodeWindow />
         </section>
 
         <Services />
