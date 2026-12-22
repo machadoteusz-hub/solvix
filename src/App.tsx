@@ -1,3 +1,8 @@
+import Faq from './components/Faq';
+import Mission from './components/Mission';
+import Process from './components/Process';
+import Services from './components/Services';
+import Technologies from './components/Technologies';
 import { DEFAULT_WHATSAPP_MESSAGE, WHATSAPP_DISPLAY, whatsappLink } from './data/site';
 
 export default function App() {
@@ -66,6 +71,12 @@ export default function App() {
             </pre>
           </div>
         </section>
+
+        <Services />
+        <Process />
+        <Mission />
+        <Technologies />
+        <Faq />
       </main>
 
       <footer className="site-footer">
