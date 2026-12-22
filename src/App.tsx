@@ -1,3 +1,5 @@
+import Contact from './components/Contact';
+import Estimator from './components/Estimator';
 import Faq from './components/Faq';
 import Mission from './components/Mission';
 import Process from './components/Process';
@@ -76,7 +78,9 @@ export default function App() {
         <Process />
         <Mission />
         <Technologies />
+        <Estimator />
         <Faq />
+        <Contact />
       </main>
 
       <footer className="site-footer">
