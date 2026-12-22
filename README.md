@@ -78,9 +78,22 @@ solvix/
     ├── data/
     │   ├── site.ts         # contato (WhatsApp) e links
     │   └── content.ts      # serviços, processo, valores, FAQ etc.
-    ├── components/         # seções e peças de interface
-    └── hooks/              # hooks (tema, animações de entrada)
+    ├── components/         # Header, CodeWindow, Services, Process,
+    │                       # Mission, Technologies, Estimator, Faq, Contact
+    └── hooks/              # useTheme (escuro/claro) e useReveal (animações)
 ```
+
+## Organização do repositório
+
+O site foi construído em branches empilhadas, cada uma entrando na `main` por
+pull request, na ordem:
+
+1. `main` — estrutura do projeto, hero e este README;
+2. `feature/landing-servicos` — serviços com filtro, processo, missão e
+   valores, tecnologias e FAQ;
+3. `feature/estimador-contato` — estimador interativo e contato via WhatsApp;
+4. `feature/temas-animacoes` — tema escuro/claro, menu hambúrguer, animações
+   de código e polimento responsivo.
 
 ## Contato
 
